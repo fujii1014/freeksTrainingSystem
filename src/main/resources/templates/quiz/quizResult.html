@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>freeks研修システム</title>
+	<link rel="stylesheet" th:href="@{/css/common.css}">
+	<link rel="stylesheet" th:href="@{/css/quiz.css}">
+
+</head>
+
+<body>
+
+	<div th:replace="~{utils/header::header_block(title='クイズ結果')}"></div>
+	<form th:action="@{/quiz}" method="get" th:object="${quizForm}" class="btn-area-center">
+		<p th:text="${quizForm.resultMessage}" class="result"></p>
+		<button type="submit" class="btn-retry">もう一度挑戦する</button>
+	</form>
+	<button type="button" class="back-btn" onclick="location.href='/'">HOMEへ戻る</button>
+
+	<div th:replace="~{utils/footer::footer_block('')}"></div>
+
+</body>
+
+</html>

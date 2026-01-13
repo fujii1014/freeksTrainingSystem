@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.freeks.training.stockSystem.mapper.ItemInfoMapper">
+	<!--DBのカラム名 → Javaのプロパティ名を対応付ける「変換表」 -->
+	<resultMap id="itemInfo"
+		type="com.freeks.training.stockSystem.entity.ItemInfoEntity">
+		<id property="itemId" column="item_id" />
+		<result property="itemName" column="item_name" />
+		<result property="itemKubun" column="item_kubun" />
+		<result property="maker" column="maker" />
+		<result property="jancd" column="jancd" />
+		<result property="purchaseUnitPrice"
+			column="purchase_unit_price" />
+		<result property="salesUnitPrice" column="sales_unit_price" />
+		<result property="storageLocation" column="storage_location" />
+		<result property="receiptDate" column="receipt_date" />
+		<result property="createUser" column="create_user" />
+		<result property="createDate" column="create_date" />
+		<result property="updateUser" column="update_user" />
+		<result property="updateDate" column="update_date" />
+	</resultMap>
+
+	<resultMap
+		type="com.freeks.training.stockSystem.entity.ItemStockEntity"
+		id="itemStock">
+		<id property="storageStockId" column="storage_stock_id" />
+		<result property="itemId" column="item_id" />
+		<result property="stockQuantity" column="stock_quantity" />
+		<result property="receiveQuantity" column="receive_quantity" />
+		<result property="dispatchQuantity" column="dispatch_quantity" />
+		<result property="storageLocation" column="storage_location" />
+		<result property="createUser" column="create_user" />
+		<result property="createDate" column="create_date" />
+		<result property="updateUser" column="update_user" />
+		<result property="updateDate" column="update_date" />
+		<result property="logicalDeleteFlg" column="logical_delete_flg" />
+		<result property="version" column="version" />
+	</resultMap>
+
+	<!--商品一覧取得 -->
+	<!--商品一覧を取得する 商品マスタと区分マスタを結合し、論理削除されていない区分のみを対象とする -->
+	<select id="getFindAll" resultMap="itemInfo">
+		SELECT
+		item.item_id,
+		item.item_name,
+		kubun.kubun_name,
+		item.maker,
+		item.jancd,
+		item.purchase_unit_price,
+		item.sales_unit_price,
+		item.storage_location,
+		item.receipt_date,
+		item.create_user,
+		item.create_date,
+		item.update_user,
+		item.update_date
+		FROM
+		stock_system.m_item item
+		INNER JOIN
+		stock_system.m_kubun kubun
+		ON
+		item.item_kubun =
+		kubun.kubun_cd
+		WHERE
+		item.logical_delete_flg = false
+		ORDER BY
+		item.item_id
+	</select>
+
+	<!-- 商品情報取得（ID） -->
+	<select id="findByItemId" resultMap="itemInfo">
+		SELECT
+		item_id,
+		item_name,
+		item_kubun,
+		maker,
+		jancd,
+		purchase_unit_price,
+		sales_unit_price,
+		storage_location,
+		receipt_date,
+		create_user,
+		create_date,
+		update_user,
+		update_date
+		FROM
+		stock_system.m_item
+		WHERE
+		item_id=#{itemId}
+
+	</select>
+
+	<!-- 商品情報取得（商品名） -->
+	<select id="findByItemName" resultMap="itemInfo">
+		SELECT
+		item_id,
+		item_name,
+		item_kubun,
+		maker,
+		jancd,
+		purchase_unit_price,
+		sales_unit_price,
+		storage_location,
+		receipt_date,
+		create_user,
+		create_date,
+		update_user,
+		update_date
+		FROM
+		stock_system.m_item
+		WHERE
+		item_name=#{itemName}
+	</select>
+
+	<!-- 在庫情報取得 -->
+	<select id="findStockByItemId" 	resultMap="itemStock">
+		SELECT
+		storage_stock_id,
+		item_id,
+		stock_quantity,
+		receive_quantity,
+		dispatch_quantity,
+		storage_location,
+		create_user,
+		create_date,
+		update_user,
+		update_date
+		FROM
+		stock_system.storage_stock
+		WHERE
+		item_id=#{itemId}
+		AND logical_delete_flg=false
+	</select>
+
+	<!-- 商品情報登録 -->
+	<insert id="insert">
+		INSERT INTO stock_system.m_item(
+		item_name,
+		item_kubun,
+		maker,
+		jancd,
+		purchase_unit_price,
+		sales_unit_price,
+		storage_location,
+		receipt_date,
+		create_user,
+		create_date,
+		update_user,
+		update_date
+		)
+		VALUES(
+		#{itemName},
+		#{itemKubun},
+		#{maker},
+		#{jancd},
+		#{purchaseUnitPrice},
+		#{salesUnitPrice},
+		#{storageLocation},
+		receiptDate,
+		#{createUser},
+		createDate,
+		#{updateUser},
+		updateDate
+		);
+	</insert>
+
+	<!-- 在庫登録 -->
+	<insert id="stockInsert">
+		INSERT INTO storage_stock_id(
+		item_id,
+		stock_quantity,
+		receive_quantity,
+		dispatch_quantity,
+		storage_location,
+		create_user,
+		create_date,
+		update_user,
+		update_date
+		)
+		VALUES(
+		#{itemId},
+		#{stockQuantity},
+		#{receiveQuantity},
+		#{dispatchQuantity},
+		#{storageLocation},
+		#{createUser},
+		createDate,
+		#{updateUser},
+		updateDate
+		)
+
+	</insert>
+
+	<!-- 商品情報更新 -->
+	<update id="updateItemInfo">
+		UPDATE m_item
+		SET
+		item_name=#{itemName},
+		item_kubun=#{itemKubun},
+		maker=#{maker},
+		jancd=#{jancd},
+		purchase_unit_price=#{purchaseUnitPrice},
+		sales_unit_price=#{salesUnitPrice},
+		storage_location=#{storageLocation},
+		update_user=#{updateUser},
+		update_date=#{updateDate}
+
+		WHERE
+		item_id = #{itemId}
+	</update>
+
+	<!-- 在庫更新 -->
+	<update id="updateStock">
+		UPDATE stock_system.storage_stock
+		SET
+		stock_quantity=#{stockQuantity},
+		update_user=#{updateUser},
+		update_date=#{updateDate}
+		WHERE
+		storage_stock_id =#{stockId}
+	</update>
+
+	<!-- 商品情報削除（論理削除想定） -->
+	<update id="deleteItemByItemId">
+		UPDATE stock_system.m_item
+		SET
+		logical_delete_flg=true
+		WHERE
+		item_id =
+		#{itemId}
+	</update>
+	<!-- 在庫削除 -->
+	<update id="deleteStockByItemId">
+		UPDATE stock_system.storage_stock
+		SET
+		logical_delete_flg=true
+		WHERE
+		storage_stock_id =#{stockId}
+
+	</update>
+
+</mapper>

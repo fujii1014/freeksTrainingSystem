@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>freeks研修システム</title>
+	<link rel="stylesheet" th:href="@{/css/common.css}">
+	<link rel="stylesheet" th:href="@{/css/quiz.css}">
+</head>
+
+
+
+
+<body>
+	<div th:replace="~{utils/header::header_block(title='クイズ画面')}"></div>
+
+	<form th:action="@{/quizResult}" method="post" th:object="${quizForm}" class="btn-area-center">
+
+		<div class="question-area">
+			<strong th:text="*{title1}"></strong><br>
+			<span th:text="*{body1}"></span><br>
+
+			<div th:each="choice, status : *{choiceList1}">
+				<label>
+					<input type="radio" th:field="*{selected1}" th:value="${status.index + 1}" />
+					<span th:text="${choice}"></span>
+				</label>
+			</div>
+		</div>
+
+		<div class="question-area">
+			<strong th:text="*{title2}"></strong><br>
+			<span th:text="*{body2}"></span><br>
+
+			<div th:each="choice, status : *{choiceList2}">
+				<label>
+					<input type="radio" th:field="*{selected2}" th:value="${status.index + 1}" />
+					<span th:text="${choice}"></span>
+				</label>
+			</div>
+		</div>
+
+		<div class="question-area">
+			<strong th:text="*{title3}"></strong><br>
+			<span th:text="*{body3}"></span><br>
+
+			<div th:each="choice, status : *{choiceList3}">
+				<label>
+					<input type="radio" th:field="*{selected3}" th:value="${status.index + 1}" />
+					<span th:text="${choice}"></span>
+				</label>
+			</div>
+		</div>
+
+		<button type="submit" class="btn-answer">回答</button>
+	</form>
+	
+	<!-- 戻る -->
+	<button type="button" class="back-btn" onclick="location.href='/'">HOMEへ戻る</button>
+	<!-- フッター -->
+	<div th:replace="~{utils/footer::footer_block(| |)}"></div>
+</body>
+
+</html>

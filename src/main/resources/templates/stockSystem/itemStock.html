@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>在庫情報詳細</title>
+	<link rel="stylesheet" th:href="@{/css/stock_system.css}">
+	<link rel="stylesheet" th:href="@{/css/common.css}">
+</head>
+
+<body>
+	<div th:replace="~{utils/header::header_block(title='在庫詳細')}"></div>
+
+	<div class="block-detail">
+		<form th:action="@{/stockUpdate}" method="post" th:object="${itemStockForm}">
+			<table>
+				<tr>
+					<th>在庫ID</th>
+					<td>
+						<input type="hidden" th:field="*{stockId}" />
+						<span th:text="${itemStockForm.stockId}"></span>
+					</td>
+				</tr>
+				<tr>
+					<th>商品ID</th>
+					<td>
+						<input type="hidden" th:field="*{itemId}" />
+						<span th:text="${itemStockForm.itemId}"></span>
+					</td>
+				</tr>
+				<tr>
+					<th>在庫数</th>
+					<td>
+						<input type="hidden" th:field="*{currentStock}" />
+						<span th:text="${itemStockForm.currentStock}"></span>
+					</td>
+				</tr>
+
+
+				<tr>
+					<th>入庫</th>
+					<td>
+						<input type="number" th:field="*{inCount}" />
+					</td>
+				</tr>
+
+				<tr>
+					<th>出庫数</th>
+					<td>
+						<input type="number" th:field="*{outCount}" />
+					</td>
+				</tr>
+
+				<tr>
+					<th>保管場所</th>
+					<td>
+						<input type="text" th:field="*{storageLocation}" />
+					</td>
+				</tr>
+				<tr>
+					<th>作成者</th>
+					<td>
+						<input type="hidden" th:field="*{createUser}" />
+						<span th:text="*{createUser}">freaks</span>
+					</td>
+				</tr>
+				<tr>
+					<th>作成日時</th>
+					<td>
+						<input type="hidden" th:field="*{createDate}" />
+						<span th:text="*{createDate}">2023/01/16</span>
+					</td>
+				</tr>
+				<tr>
+					<th>更新者</th>
+					<td>
+						<input type="hidden" th:field="*{updateUser}" />
+						<span th:text="*{updateUser}">freaks</span>
+					</td>
+				</tr>
+				<tr>
+					<th>更新日時</th>
+					<td>
+						<input type="hidden" th:field="*{updateDate}" />
+						<span th:text="*{updateDate}">2023/01/16</span>
+					</td>
+				</tr>
+
+			</table>
+
+			<div class="form-actions">
+				<button type="submit" class="menu-btn">在庫更新</button>
+				<a th:href="@{/itemList}" class="back-btn">HOMEへ戻る</a>
+			</div>
+		</form>
+	</div>
+	<div th:replace="~{utils/footer::footer_block(| |)}"></div>
+
+</body>
+
+</html>

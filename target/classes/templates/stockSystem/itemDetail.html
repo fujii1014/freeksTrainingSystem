@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>商品情報詳細</title>
+	<link rel="stylesheet" th:href="@{/css/stock_system.css}">
+	<link rel="stylesheet" th:href="@{/css/common.css}">
+</head>
+
+<body>
+	<div th:replace="~{utils/header::header_block(title='商品情報詳細')}"></div>
+	<div class="error-msg">
+		<span th:if="${itemInfoForm.errMsg}" th:text="${itemInfoForm.errMsg}"></span>
+	</div>
+	<div class="block-detail">
+		<form th:action="@{/itemDelete}" method="post" th:object="${itemInfoForm}">
+			<table>
+				<tr>
+					<th>商品ID</th>
+					<td><span th:text="${itemInfoForm.itemId}"></span></td>
+				</tr>
+				<tr>
+					<th>商品名称</th>
+					<td><span th:text="${itemInfoForm.itemName}"></span></td>
+				</tr>
+				<tr>
+					<th>区分</th>
+					<td><span th:text="${itemInfoForm.itemKubun}"></span></td>
+				</tr>
+				<tr>
+					<th>メーカー名</th>
+					<td><span th:text="${itemInfoForm.maker}"></span></td>
+				</tr>
+				<tr>
+					<th>JANコード</th>
+					<td><span th:text="${itemInfoForm.jancd}"></span></td>
+				</tr>
+				<tr>
+					<th>購入単価</th>
+					<td><span th:text="${itemInfoForm.purchaseUnitPrice}"></span></td>
+				</tr>
+				<tr>
+					<th>販売単価</th>
+					<td><span th:text="${itemInfoForm.salesUnitPrice}"></span></td>
+				</tr>
+				<tr>
+					<th>保管場所</th>
+					<td><span th:text="${itemInfoForm.storageLocation}"></span></td>
+				</tr>
+				<tr>
+					<th>入庫日</th>
+					<td><span th:text="${itemInfoForm.receiptDate}"></span></td>
+				</tr>
+				<tr>
+					<th>作成者</th>
+					<td><span th:text="${itemInfoForm.createUser}"></span></td>
+				</tr>
+				<tr>
+					<th>作成日時</th>
+					<td><span th:text="${itemInfoForm.createDate}"></span></td>
+				</tr>
+				<tr>
+					<th>更新者</th>
+					<td><span th:text="${itemInfoForm.updateUser}"></span></td>
+				</tr>
+				<tr>
+					<th>更新日時</th>
+					<td><span th:text="${itemInfoForm.updateDate}"></span></td>
+				</tr>
+			</table>
+
+
+			<input type="hidden" th:field="*{itemId}" />
+			<div class="form-actions">
+				<button type="submit" class="menu-btn" onclick="return confirm('本当に削除しますか？');">商品削除
+				</button>
+				<a th:href="@{/itemList}" class="back-btn">一覧へ戻る
+
+				</a>
+			</div>
+		</form>
+	</div>
+	<div th:replace="~{utils/footer::footer_block(| |)}"></div>
+</body>
+
+</html>
