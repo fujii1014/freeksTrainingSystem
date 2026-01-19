@@ -1,5 +1,7 @@
 package com.freeks.training.stockSystem.converter;
 
+import java.util.Date;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -40,8 +42,18 @@ public class ItemStockConverter {
 
 		ItemStockEntity entity = new ItemStockEntity();
 		entity.setItemId(form.getItemId());
-		entity.setStockQuantity(newStock);
-		entity.setUpdateUser(loginUser);
+	    entity.setStockQuantity(newStock);
+	    entity.setReceiveQuantity(form.getInCount());
+	    entity.setDispatchQuantity(form.getOutCount());
+	    entity.setStorageLocation(form.getStorageLocation());
+
+	    entity.setCreateUser(loginUser);
+	    entity.setCreateDate(new Date());
+	    entity.setUpdateUser(loginUser);
+	    entity.setUpdateDate(new Date());
+
+	    entity.setLogicalDeleteFlg(false);
+	    entity.setVersion(0);
 
 		return entity;
 

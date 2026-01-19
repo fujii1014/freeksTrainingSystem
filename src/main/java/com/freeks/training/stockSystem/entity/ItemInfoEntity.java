@@ -9,6 +9,7 @@ public class ItemInfoEntity {
   private int itemId;//商品ID
   private String itemName;//商品名称
   private String itemKubun;//区分
+  private String kubunName;
   private String maker;//メーカー名
   private String jancd;//JANコード
   private int purchaseUnitPrice;//購入単価

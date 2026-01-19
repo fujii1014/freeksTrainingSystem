@@ -12,68 +12,76 @@
 	<div th:replace="~{utils/header::header_block(title='商品登録')}"></div>
 
 	<main>
-		<div class="content-header">
-			<h2>商品情報登録</h2>
-		</div>
 		<form th:action="@{/itemCreate}" method="post" th:object="${itemInfoForm}">
-			<table>
-				<tr>
-					<th>商品名</th>
-					<td>
-						<input type="text" th:field="*{itemName}" />
-						<span style="color: red;" th:if="${#fields.hasErrors('itemName')}"
-							th:errors="*{itemName}"></span>
-					</td>
-				</tr>
-				<tr>
-					<th>区分</th>
-					<td>
-						<select th:field="*{itemKubun}">
-							<option value="1">国産たばこ</option>
-							<option value="2">輸入たばこ</option>
-							<option value="3">デバイス</option>
-							<option value="4">喫煙具</option>
+			<div class="block-detail">
+				<table>
+					<tr>
+						<th>商品名</th>
+						<td>
+							<input type="text" th:field="*{itemName}" />
+							<span style="color: red;" th:if="${#fields.hasErrors('itemName')}"
+								th:errors="*{itemName}"></span>
+						</td>
+					</tr>
+					<tr>
+						<th>区分</th>
+						<td>
+							<span style="color: red;" th:if="${#fields.hasErrors('itemKubun')}"
+								th:errors="*{itemKubun}"></span>
+							<select th:field="*{itemKubun}">
+								<option value="1">国産たばこ</option>
+								<option value="2">輸入たばこ</option>
+								<option value="3">デバイス</option>
+								<option value="4">喫煙具</option>
 
-						</select>
-					</td>
-				</tr>
-				<tr>
-					<th>メーカー</th>
-					<td>
-						<input type="text" th:field="*{maker}" />
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<th>メーカー</th>
+						<td>
+							<span style="color: red;" th:if="${#fields.hasErrors('maker')}" th:errors="*{maker}"></span>
+							<input type="text" th:field="*{maker}" />
 
-					</td>
-				</tr>
-				<tr>
-					<th>JANコード</th>
-					<td>
-						<input type="text" th:field="*{jancd}" />
-					</td>
-				</tr>
-				<tr>
-					<th>購入単価</th>
-					<td>
-						<input type="text" th:field="*{purchaseUnitPrice}" />
-					</td>
-				</tr>
-				<tr>
-					<th>販売単価</th>
-					<td>
-						<input type="text" th:field="*{salesUnitPrice}" />
-					</td>
-				</tr>
-				<tr>
-					<th>保管場所</th>
-					<td>
-						<textarea th:field="*{storageLocation}"></textarea>
+						</td>
+					</tr>
+					<tr>
+						<th>JANコード</th>
+						<td>
+							<span style="color: red;" th:if="${#fields.hasErrors('jancd')}" th:errors="*{jancd}"></span>
+							<input type="text" th:field="*{jancd}" />
+						</td>
+					</tr>
+					<tr>
+						<th>購入単価</th>
+						<td>
+							<span style="color: red;" th:if="${#fields.hasErrors('purchaseUnitPrice')}"
+								th:errors="*{purchaseUnitPrice}"></span>
+							<input type="text" th:field="*{purchaseUnitPrice}" />
+						</td>
+					</tr>
+					<tr>
+						<th>販売単価</th>
+						<td>
+							<span style="color: red;" th:if="${#fields.hasErrors('salesUnitPrice')}"
+								th:errors="*{salesUnitPrice}"></span>
+							<input type="text" th:field="*{salesUnitPrice}" />
+						</td>
+					</tr>
+					<tr>
+						<th>保管場所</th>
+						<td>
+							<span style="color: red;" th:if="${#fields.hasErrors('storageLocation')}"
+								th:errors="*{storageLocation}"></span>
+							<input type="text" th:field="*{storageLocation}"></input>
 
-					</td>
-				</tr>
-			</table>
-			<div class="form-actions">
-				<button type="submit" class="menu-btn">登録</button>
-				<a th:href="@{/itemList}" class="back-btn">HOMEへ戻る</a>
-
+						</td>
+					</tr>
+				</table>
+				<div class="btn-form">
+					<button type="submit" class="btn">登録</button>
+					<button type="button" class="back-btn" onclick="location.href='/'">HOMEへ戻る</button>
+				</div>
 			</div>
 		</form>
 	</main>

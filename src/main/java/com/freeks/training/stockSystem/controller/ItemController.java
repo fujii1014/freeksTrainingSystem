@@ -33,11 +33,25 @@ public class ItemController {
 
 	@GetMapping("/itemList")
 	public String itemList(Model model) {
-		ItemListForm itemListForm = itemService.getItemListAll();
-		model.addAttribute("itemListForm", itemListForm);
 
-		return "stockSystem/itemList";
+	    ItemListForm itemListForm;
+
+	    // ★ FlashAttribute があればそれを使う
+	    if (model.containsAttribute("itemListForm")) {
+	        itemListForm = (ItemListForm) model.getAttribute("itemListForm");
+	    } else {
+	        itemListForm = new ItemListForm();
+	    }
+
+	    // ★ 一覧は常に最新を取得
+	    ItemListForm dbForm = itemService.getItemListAll();
+	    itemListForm.setItemInfoFormList(dbForm.getItemInfoFormList());
+
+	    model.addAttribute("itemListForm", itemListForm);
+
+	    return "stockSystem/itemList";
 	}
+
 
 	//商品情報登録画面遷移処理
 	@GetMapping("/itemInsert")
@@ -98,6 +112,13 @@ public class ItemController {
 			return "redirect:/itemInsert";
 		}
 
+		// 成功メッセージを一覧画面へ渡す
+		ItemListForm listForm = new ItemListForm();
+		listForm.setSysMsg("商品情報を登録しました");
+
+		// FlashAttribute に詰める
+		re.addFlashAttribute("itemListForm", listForm);
+		
 		//セッションをクリア
 		// セッションスコープで管理している情報を破棄する
 		// 登録完了後に古い情報が残らないようにするため
@@ -219,6 +240,14 @@ public class ItemController {
 			// 再度在庫入力画面へ
 			return "redirect:/itemStock/" + itemStockForm.getItemId();
 		}
+	
+		
+		ItemListForm listForm= itemService.updateItemStock(itemStockForm, beforeForm,"loginUser");
+		
+		listForm.setSysMsg("在庫情報を更新しました");
+
+		re.addFlashAttribute("itemListForm", listForm);
+		
 		//セッションをクリア
 		// セッションスコープで管理している情報を破棄する
 		// 登録完了後に古い情報が残らないようにするため
@@ -233,7 +262,7 @@ public class ItemController {
 	@PostMapping("/itemDelete")
 	public String itemDelete(@ModelAttribute ItemInfoForm itemInfoForm, // 画面から渡される商品情報Form
 			
-			Model model) {
+			RedirectAttributes redirectAttributes) {
 		
 		 // ===== 商品情報削除処理 =====
 	    // Service に削除処理を委譲（論理削除）
@@ -246,6 +275,12 @@ public class ItemController {
 		// ===== 在庫セッションのクリア =====
 	    // 在庫入力・更新画面で使用していた Form を破棄
 		itemSession.clearItemStockForm();
+		
+		ItemListForm listForm= new ItemListForm();
+		
+		listForm.setSysMsg("商品情報を削除しました");		
+		
+		redirectAttributes.addFlashAttribute("itemListForm",listForm);
 		
 		 // ===== 商品一覧画面へ遷移 =====
 	    // 削除後は一覧画面に戻す

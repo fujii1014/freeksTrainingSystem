@@ -51,6 +51,7 @@ public class ItemConverter {
 		form.setItemId(entity.getItemId());
 		form.setItemName(entity.getItemName());
 		form.setItemKubun(entity.getItemKubun());
+		form.setKubunName(entity.getKubunName());
 		form.setMaker(entity.getMaker());
 		form.setJancd(entity.getJancd());
 		form.setPurchaseUnitPrice(String.valueOf(entity.getPurchaseUnitPrice()));
@@ -90,6 +91,7 @@ public class ItemConverter {
 		entity.setSalesUnitPrice(Integer.parseInt(form.getSalesUnitPrice()));
 		entity.setStorageLocation(form.getStorageLocation());
 
+		entity.setReceiptDate(commonUtil.nowDate());
 		// 共通項目
 		entity.setCreateUser(loginUser);
 		entity.setCreateDate(commonUtil.nowDate());

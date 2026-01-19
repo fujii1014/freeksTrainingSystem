@@ -130,6 +130,7 @@ public class ItemService {
 			resultForm.setItemInfoFormList(itemList);
 
 		} catch (Exception e) {
+			e.printStackTrace();
 			// 予期せぬエラーが発生した場合
 			resultForm.setErrMsg(ResultEnum.FAILED_ITEM_DATABASE.name());
 		}

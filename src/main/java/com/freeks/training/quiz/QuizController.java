@@ -1,5 +1,5 @@
 package com.freeks.training.quiz;
-
+//テスト
 import java.util.Arrays;
 import java.util.List;
 

@@ -23,9 +23,10 @@ public class ItemInfoForm extends BaseForm {
 	@NotBlank(message = "{Valid.FailInputValue}")
 	@CommonValidate
 	private String itemKubun;//区分
+	
+	private String kubunName;
 
 	@CommonValidate
-	@HalfAlphaNumValidate
 	private String maker;//メーカー名
 	
 	@HalfAlphaNumValidate

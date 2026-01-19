@@ -11,6 +11,7 @@
 		<id property="itemId" column="item_id" />
 		<result property="itemName" column="item_name" />
 		<result property="itemKubun" column="item_kubun" />
+		<result property="kubunName" column="kubun_name" />
 		<result property="maker" column="maker" />
 		<result property="jancd" column="jancd" />
 		<result property="purchaseUnitPrice"
@@ -117,7 +118,7 @@
 	</select>
 
 	<!-- 在庫情報取得 -->
-	<select id="findStockByItemId" 	resultMap="itemStock">
+	<select id="findStockByItemId" resultMap="itemStock">
 		SELECT
 		storage_stock_id,
 		item_id,
@@ -150,7 +151,9 @@
 		create_user,
 		create_date,
 		update_user,
-		update_date
+		update_date,
+		logical_delete_flg,
+		version
 		)
 		VALUES(
 		#{itemName},
@@ -160,17 +163,19 @@
 		#{purchaseUnitPrice},
 		#{salesUnitPrice},
 		#{storageLocation},
-		receiptDate,
+		#{receiptDate},
 		#{createUser},
-		createDate,
+		#{createDate},
 		#{updateUser},
-		updateDate
+		#{updateDate},
+		#{logicalDeleteFlg},
+		#{version}
 		);
 	</insert>
 
 	<!-- 在庫登録 -->
 	<insert id="stockInsert">
-		INSERT INTO storage_stock_id(
+		INSERT INTO stock_system.storage_stock(
 		item_id,
 		stock_quantity,
 		receive_quantity,
@@ -179,7 +184,9 @@
 		create_user,
 		create_date,
 		update_user,
-		update_date
+		update_date,
+		logical_delete_flg,
+		version
 		)
 		VALUES(
 		#{itemId},
@@ -188,16 +195,18 @@
 		#{dispatchQuantity},
 		#{storageLocation},
 		#{createUser},
-		createDate,
+		#{createDate},
 		#{updateUser},
-		updateDate
+		#{updateDate},
+		#{logicalDeleteFlg},
+		#{version}
 		)
 
 	</insert>
 
 	<!-- 商品情報更新 -->
 	<update id="updateItemInfo">
-		UPDATE m_item
+		UPDATE stock_system.m_item
 		SET
 		item_name=#{itemName},
 		item_kubun=#{itemKubun},
@@ -221,7 +230,7 @@
 		update_user=#{updateUser},
 		update_date=#{updateDate}
 		WHERE
-		storage_stock_id =#{stockId}
+		item_id = #{itemId}
 	</update>
 
 	<!-- 商品情報削除（論理削除想定） -->
