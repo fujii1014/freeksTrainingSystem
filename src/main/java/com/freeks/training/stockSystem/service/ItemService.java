@@ -29,7 +29,6 @@ public class ItemService {
 	private ItemConverter itemConverter;
 	@Autowired
 	private ItemStockConverter itemStockConverter;
-	
 
 	public ItemListForm getItemListAll() {
 
@@ -111,12 +110,12 @@ public class ItemService {
 			int insertCount = itemInfoMapper.insert(entity);
 
 			if (insertCount == 0) {
-				
+
 				// 登録失敗
 				resultForm.setErrMsg(ResultEnum.FAILED_ITEM_DATABASE.name());
 				return resultForm;
 			}
-			
+
 			// 登録成功
 			resultForm.setSysMsg(ResultEnum.SUCCESS_ITEM_DATA_BASE.name());
 
@@ -193,26 +192,27 @@ public class ItemService {
 	}
 
 	//更新情報確認処理
-	public String updateCheck(ItemStockForm beforeForm, ItemStockForm afterForm) {
-		
+	public String updateCheck(ItemStockForm beforeForm, ItemStockForm requestForm) {
+
 		// 変更があるかチェック   「更新前」と「更新後」が 完全に同じか を判定する
 		boolean isSame =
 				//「3項目すべて同じか？」をチェック(全部同じときだけ true)
 
 				//更新前の商品名 更新後の商品名
-				Objects.equals(beforeForm.getCurrentStock(), afterForm.getCurrentStock()) &&
+				Objects.equals(beforeForm.getCurrentStock(), requestForm.getCurrentStock()) &&
 				//在庫数が同じか？
-						Objects.equals(beforeForm.getInCount(), afterForm.getInCount()) &&
+						Objects.equals(beforeForm.getInCount(), requestForm.getInCount()) &&
+						Objects.equals(beforeForm.getOutCount(), requestForm.getOutCount()) &&
 						//価格が同じか？
-						Objects.equals(beforeForm.getStorageLocation(), afterForm.getStorageLocation());
+						Objects.equals(beforeForm.getStorageLocation(), requestForm.getStorageLocation());
 
 		if (isSame) {
 			// 更新箇所なし
 			return MessageEnum.STOCK_NOUPDATE_INFO.getMessage();
 		}
-		
+
 		// 更新後の在庫数チェック 在庫数計算
-		int newStock = beforeForm.getCurrentStock() + afterForm.getInCount() - afterForm.getOutCount();
+		int newStock = beforeForm.getCurrentStock() + requestForm.getInCount() - requestForm.getOutCount();
 
 		if (newStock < 0) {
 			//更新後の在庫数が マイナスになるかチェック
@@ -231,11 +231,9 @@ public class ItemService {
 
 		//エラーが起きても画面が落ちないようにする
 		try {
-			// 更新後の在庫数チェック 在庫数計算
-			int newStock = beforeForm.getCurrentStock() + requestForm.getInCount() - requestForm.getOutCount();
-			
+
 			// Form → Entity に変換
-			ItemStockEntity entity =itemStockConverter.formToEntity(requestForm,newStock,loginUser);
+			ItemStockEntity entity = itemStockConverter.formToEntity(requestForm, beforeForm, loginUser);
 
 			//updateCount = 更新された行数
 			//DBのUPDATE文を実行
@@ -291,7 +289,6 @@ public class ItemService {
 			}
 			// 商品一覧取得
 			List<ItemInfoEntity> entityList = itemInfoMapper.getFindAll();
-
 
 			//  Form に商品一覧を設定
 			resultForm.setItemInfoFormList(itemConverter.entityListToFormList(entityList));

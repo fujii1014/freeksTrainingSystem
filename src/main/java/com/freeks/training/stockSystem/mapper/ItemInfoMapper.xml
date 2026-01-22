@@ -230,7 +230,7 @@
 		update_user=#{updateUser},
 		update_date=#{updateDate}
 		WHERE
-		item_id = #{itemId}
+		storage_stock_id = #{storageStockId}
 	</update>
 
 	<!-- 商品情報削除（論理削除想定） -->

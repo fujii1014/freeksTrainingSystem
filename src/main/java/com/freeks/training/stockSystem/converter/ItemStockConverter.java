@@ -13,7 +13,7 @@ import com.freeks.training.stockSystem.util.CommonUtil;
 
 @Component
 public class ItemStockConverter {
-	
+
 	@Autowired
 	CommonUtil commonUtil;
 
@@ -38,22 +38,25 @@ public class ItemStockConverter {
 		return form;
 	}
 
-	public ItemStockEntity formToEntity(ItemStockForm form, int newStock, String loginUser) {
+	public ItemStockEntity formToEntity(ItemStockForm form, ItemStockForm beforeForm, String loginUser) {
 
 		ItemStockEntity entity = new ItemStockEntity();
+		entity.setStorageStockId(form.getStockId());
+
 		entity.setItemId(form.getItemId());
-	    entity.setStockQuantity(newStock);
-	    entity.setReceiveQuantity(form.getInCount());
-	    entity.setDispatchQuantity(form.getOutCount());
-	    entity.setStorageLocation(form.getStorageLocation());
 
-	    entity.setCreateUser(loginUser);
-	    entity.setCreateDate(new Date());
-	    entity.setUpdateUser(loginUser);
-	    entity.setUpdateDate(new Date());
+		// 在庫数計算
+		int newStock = beforeForm.getCurrentStock() + form.getInCount() - form.getOutCount();
 
-	    entity.setLogicalDeleteFlg(false);
-	    entity.setVersion(0);
+		entity.setStockQuantity(newStock);
+
+		entity.setStorageLocation(form.getStorageLocation());
+
+		entity.setUpdateUser(loginUser);
+		entity.setUpdateDate(new Date());
+
+		// 楽観ロック
+		entity.setVersion(beforeForm.getVersion() + 1);
 
 		return entity;
 

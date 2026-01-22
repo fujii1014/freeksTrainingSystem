@@ -112,7 +112,7 @@ public class ItemConverter {
 		
 		ItemStockEntity entity = new ItemStockEntity();
 
-		entity.setStorageStockId(form.getStockId());
+		entity.setStorageStockId(beforeForm.getStockId());
 		entity.setItemId(form.getItemId());
 
 		// 在庫数計算

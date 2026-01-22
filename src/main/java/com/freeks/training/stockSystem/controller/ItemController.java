@@ -20,7 +20,7 @@ import com.freeks.training.stockSystem.service.ItemService;
 import com.freeks.training.stockSystem.session.ItemSession;
 
 @Controller
-@SessionAttributes("itemInfoForm")
+@SessionAttributes({"itemInfoForm","itemStockForm"})
 public class ItemController {
 	@Autowired
 	private ItemService itemService;
@@ -226,7 +226,7 @@ public class ItemController {
 		
 		 // ===== 業務チェック（在庫数・整合性チェックなど） =====
 	    // 更新後Form と 更新前Form を比較してチェック
-		String errMsg = itemService.updateCheck(itemStockForm,beforeForm);
+		String errMsg = itemService.updateCheck(beforeForm,itemStockForm);
 
 		// 業務エラーがある場合
 		if (errMsg!= null) {
@@ -243,6 +243,8 @@ public class ItemController {
 	
 		
 		ItemListForm listForm= itemService.updateItemStock(itemStockForm, beforeForm,"loginUser");
+		
+		itemSession.setItemStockForm(itemStockForm);
 		
 		listForm.setSysMsg("在庫情報を更新しました");
 
