@@ -49,11 +49,14 @@ public class ItemStockConverter {
 		int newStock = beforeForm.getCurrentStock() + form.getInCount() - form.getOutCount();
 
 		entity.setStockQuantity(newStock);
-
 		entity.setStorageLocation(form.getStorageLocation());
-
+		entity.setReceiveQuantity(form.getInCount());
+		entity.setDispatchQuantity(form.getOutCount());
 		entity.setUpdateUser(loginUser);
 		entity.setUpdateDate(new Date());
+		form.setInCount(0);
+		form.setOutCount(0);
+		form.setCurrentStock(newStock);
 
 		// 楽観ロック
 		entity.setVersion(beforeForm.getVersion() + 1);

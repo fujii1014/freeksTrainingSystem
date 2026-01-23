@@ -228,7 +228,11 @@
 		SET
 		stock_quantity=#{stockQuantity},
 		update_user=#{updateUser},
-		update_date=#{updateDate}
+		update_date=#{updateDate},
+		receive_quantity=#{receiveQuantity},
+		dispatch_quantity=#{dispatchQuantity}
+		
+		
 		WHERE
 		storage_stock_id = #{storageStockId}
 	</update>

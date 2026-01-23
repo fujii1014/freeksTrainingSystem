@@ -1,5 +1,7 @@
 package com.freeks.training.stockSystem.form;
 
+import com.freeks.training.stockSystem.validate.HalfAlphaNumValidate;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -15,6 +17,7 @@ public class ItemStockForm extends BaseForm {
 
 	private int outCount; // 出庫数（未入力NG、0以上）
 
+	@HalfAlphaNumValidate
 	private String storageLocation;//保管場所
 
 	private String createUser;//作成者

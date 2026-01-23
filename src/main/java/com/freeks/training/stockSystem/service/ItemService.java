@@ -194,25 +194,15 @@ public class ItemService {
 	//更新情報確認処理
 	public String updateCheck(ItemStockForm beforeForm, ItemStockForm requestForm) {
 
+		// 更新後の在庫数チェック 在庫数計算
+		int newStock = beforeForm.getCurrentStock() + requestForm.getInCount() - requestForm.getOutCount();
 		// 変更があるかチェック   「更新前」と「更新後」が 完全に同じか を判定する
-		boolean isSame =
-				//「3項目すべて同じか？」をチェック(全部同じときだけ true)
 
-				//更新前の商品名 更新後の商品名
-				Objects.equals(beforeForm.getCurrentStock(), requestForm.getCurrentStock()) &&
-				//在庫数が同じか？
-						Objects.equals(beforeForm.getInCount(), requestForm.getInCount()) &&
-						Objects.equals(beforeForm.getOutCount(), requestForm.getOutCount()) &&
-						//価格が同じか？
-						Objects.equals(beforeForm.getStorageLocation(), requestForm.getStorageLocation());
-
-		if (isSame) {
+		if (newStock == beforeForm.getCurrentStock() &&
+				Objects.equals(beforeForm.getStorageLocation(), requestForm.getStorageLocation())) {
 			// 更新箇所なし
 			return MessageEnum.STOCK_NOUPDATE_INFO.getMessage();
 		}
-
-		// 更新後の在庫数チェック 在庫数計算
-		int newStock = beforeForm.getCurrentStock() + requestForm.getInCount() - requestForm.getOutCount();
 
 		if (newStock < 0) {
 			//更新後の在庫数が マイナスになるかチェック
@@ -238,6 +228,8 @@ public class ItemService {
 			//updateCount = 更新された行数
 			//DBのUPDATE文を実行
 			int updateCount = itemInfoMapper.updateStock(entity);
+			
+			
 
 			if (updateCount > 0) {
 
@@ -264,7 +256,7 @@ public class ItemService {
 	}
 
 	//@Transactional= 一連のDB処理を「全部成功」か「全部失敗」にする仕組み
-	@Transactional
+	@Transactional(rollbackFor=Exception.class)
 	//商品情報削除処理
 	public ItemListForm deleteItem(ItemInfoForm itemInfoForm) {
 

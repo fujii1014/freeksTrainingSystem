@@ -228,9 +228,13 @@
 		SET
 		stock_quantity=#{stockQuantity},
 		update_user=#{updateUser},
-		update_date=#{updateDate}
+		update_date=#{updateDate},
+		receive_quantity=#{receiveQuantity},
+		dispatch_quantity=#{dispatchQuantity}
+		
+		
 		WHERE
-		item_id = #{itemId}
+		storage_stock_id = #{storageStockId}
 	</update>
 
 	<!-- 商品情報削除（論理削除想定） -->

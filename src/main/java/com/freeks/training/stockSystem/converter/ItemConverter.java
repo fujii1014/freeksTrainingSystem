@@ -108,8 +108,6 @@ public class ItemConverter {
 	 */
 	public ItemStockEntity formToEntity(ItemStockForm form, ItemStockForm beforeForm, String loginUser) {
 
-		
-		
 		ItemStockEntity entity = new ItemStockEntity();
 
 		entity.setStorageStockId(beforeForm.getStockId());
@@ -121,8 +119,9 @@ public class ItemConverter {
 				- form.getOutCount();
 
 		entity.setStockQuantity(newStock);
+		entity.setReceiveQuantity(beforeForm.getInCount() + form.getInCount());
+		entity.setDispatchQuantity(beforeForm.getOutCount() + form.getOutCount());
 		entity.setStorageLocation(form.getStorageLocation());
-
 
 		Date nowDate = commonUtil.nowDate();
 		// 更新情報
@@ -139,29 +138,28 @@ public class ItemConverter {
 	 * 在庫登録用
 	 * Form → Entity
 	 */
-	public ItemStockEntity stockFormToEntity(ItemStockForm form,ItemStockForm beforeForm, String loginUser) {
+	public ItemStockEntity stockFormToEntity(ItemStockForm form, ItemStockForm beforeForm, String loginUser) {
 
 		ItemStockEntity entity = new ItemStockEntity();
 
 		//在庫数
-		int stockQuantity= form.getCurrentStock();
+		int stockQuantity = form.getCurrentStock();
 		//入庫数
-		int requestReceiveQuantity= form.getInCount();
-		
+		int requestReceiveQuantity = form.getInCount();
+
 		//出庫数
-		int requestDispatchQuantity= form.getOutCount();
-		
+		int requestDispatchQuantity = form.getOutCount();
+
 		entity.setItemId(form.getItemId());
 		entity.setStockQuantity(stockQuantity + requestReceiveQuantity - requestDispatchQuantity);
-		entity.setReceiveQuantity(beforeForm.getInCount()+ requestReceiveQuantity);
+		entity.setReceiveQuantity(beforeForm.getInCount() + requestReceiveQuantity);
 		entity.setDispatchQuantity(beforeForm.getOutCount() + requestDispatchQuantity);
-		
-		
+
 		entity.setStorageLocation(form.getStorageLocation());
 
 		// 現在の日付を生成
 		Date nowDate = commonUtil.nowDate();
-		
+
 		entity.setCreateUser(loginUser);
 		entity.setCreateDate(nowDate);
 		entity.setUpdateUser(loginUser);

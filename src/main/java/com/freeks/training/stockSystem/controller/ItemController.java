@@ -242,21 +242,23 @@ public class ItemController {
 		}
 	
 		
-		ItemListForm listForm= itemService.updateItemStock(itemStockForm, beforeForm,"loginUser");
-		
+		ItemListForm listForm= itemService.updateItemStock(itemStockForm, beforeForm,"freeks");
+//		itemStockForm.setInCount(0);
+//		itemStockForm.setOutCount(0);
 		itemSession.setItemStockForm(itemStockForm);
 		
-		listForm.setSysMsg("在庫情報を更新しました");
+		//listForm.setSysMsg("在庫情報を更新しました");
 
-		re.addFlashAttribute("itemListForm", listForm);
+		model.addAttribute("itemListForm", listForm);
 		
 		//セッションをクリア
 		// セッションスコープで管理している情報を破棄する
 		// 登録完了後に古い情報が残らないようにするため
 		sessionStatus.setComplete();
+	
 
 		// 完了画面や商品一覧にリダイレクト
-		return "redirect:/itemList";
+		return "stockSystem/itemList";
 
 	}
 	
