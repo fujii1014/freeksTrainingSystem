@@ -193,9 +193,12 @@ public class ItemService {
 
 	//更新情報確認処理
 	public String updateCheck(ItemStockForm beforeForm, ItemStockForm requestForm) {
+		// null を 0 扱い
+		int inCount = requestForm.getInCount() == null ? 0 : requestForm.getInCount();
+		int outCount = requestForm.getOutCount() == null ? 0 : requestForm.getOutCount();
 
 		// 更新後の在庫数チェック 在庫数計算
-		int newStock = beforeForm.getCurrentStock() + requestForm.getInCount() - requestForm.getOutCount();
+		int newStock = beforeForm.getCurrentStock() + inCount - outCount;
 		// 変更があるかチェック   「更新前」と「更新後」が 完全に同じか を判定する
 
 		if (newStock == beforeForm.getCurrentStock() &&

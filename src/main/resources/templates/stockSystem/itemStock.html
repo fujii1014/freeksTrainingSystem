@@ -13,6 +13,10 @@
 
 	<div class="block-detail">
 		<form th:action="@{/stockUpdate}" method="post" th:object="${itemStockForm}">
+			<!-- 業務エラー表示 -->
+			<div th:if="${errorMessage}" style="color:red; margin-bottom:10px;">
+				<span th:text="${errorMessage}"></span>
+			</div>
 			<table>
 				<tr>
 					<th>在庫ID</th>
@@ -40,14 +44,20 @@
 				<tr>
 					<th>入庫</th>
 					<td>
-						<input type="number" th:field="*{inCount}"value="0" min="0" />
+						<input type="number" th:field="*{inCount}" min="0" />
+						<!-- バリデーションエラー表示 -->
+						<span style="color: red;" th:if="${#fields.hasErrors('inCount')}" th:errors="*{inCount}">
+						</span>
 					</td>
 				</tr>
 
 				<tr>
 					<th>出庫数</th>
 					<td>
-						<input type="number" value="0" th:field="*{outCount}" />
+						<input type="number" th:field="*{outCount}" />
+						<!-- バリデーションエラー表示 -->
+						<span style="color: red;" th:if="${#fields.hasErrors('outCount')}" th:errors="*{outCount}">
+						</span>
 					</td>
 				</tr>
 
@@ -55,6 +65,9 @@
 					<th>保管場所</th>
 					<td>
 						<input type="text" th:field="*{storageLocation}" />
+						<span style="color:red;" th:if="${#fields.hasErrors('storageLocation')}"
+							th:errors="*{storageLocation}">
+						</span>
 					</td>
 				</tr>
 				<tr>
